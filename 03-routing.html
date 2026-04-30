@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script>
+    document.addEventListener('click', async (e) => {
+      const link = e.target.closest('.pokemon-link');
+      if (!link) {
+        return;
+      }
+      e.preventDefault();
+      const { pathname } = link;
+
+      const url = `https://pokeapi.co/api/v2/${pathname}`;
+
+      const data = await fetch(url);
+      const json = await data.json();
+
+      const content = document.getElementById('content');
+
+      content.innerHTML = '';
+
+      const header = document.createElement('h1');
+      header.textContent = json.name;
+      content.appendChild(header);
+
+      const image = document.createElement('img');
+      image.src = json.sprites.front_default;
+      content.appendChild(image);
+
+      history.pushState(null, '', pathname);
+    });
+  </script>
+</head>
+<body>
+  <a href="/pokemon/ditto" class="pokemon-link">Ditto</a>
+
+  <a href="/pokemon/pikachu" class="pokemon-link">Pikachu</a>
+
+
+  <div id="content">
+
+  </div> 
+</body>
+</html>

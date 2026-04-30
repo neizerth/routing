@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script>
+    const url = 'https://getsamplefiles.com/download/zip/sample-1.zip';
+    document.addEventListener('DOMContentLoaded', () => {
+      const timer = document.querySelector('#timer');
+      let countdown = +timer.textContent || 10;
+
+      let intervalId = setInterval(() => {
+        countdown -= 1;
+        timer.textContent = countdown;
+
+        if (countdown === 0) {
+          clearInterval(intervalId);
+          location.href = url;
+        }
+      }, 1000);
+
+    });
+  </script>
+</head>
+<body>
+  <h2 id="timer">10</h2>
+</body>
+</html>

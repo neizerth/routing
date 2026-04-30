@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script>
+    function onRoute(pathname) {
+      if (pathname.startsWith('/pokemon/')) {
+        loadPokemon(pathname);
+      }
+    }
+
+    async function loadPokemon(pathname) {
+
+      const url = `https://pokeapi.co/api/v2/${pathname}`;
+
+      const data = await fetch(url);
+      const json = await data.json();
+
+      const content = document.getElementById('content');
+
+      content.innerHTML = '';
+
+      const header = document.createElement('h1');
+      header.textContent = json.name;
+      content.appendChild(header);
+
+      const image = document.createElement('img');
+      image.src = json.sprites.front_default;
+      content.appendChild(image);
+    }
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('.link');
+      if (!link) {
+        return;
+      }
+
+      onHashChange(link);
+    });
+
+    function onHashChange(link) {
+      const { hash } = link;
+
+      if (!hash.startsWith('#!/')) {
+        return;
+      }
+
+      const pathname = hash.slice(2);
+
+      onRoute(pathname)
+    }
+
+    onHashChange(location);
+    
+  </script>
+</head>
+<body>
+  <a href="#!/pokemon/ditto" class="link">Ditto</a>
+
+  <a href="#!/pokemon/pikachu" class="link">Pikachu</a>
+
+
+  <div id="content">
+
+  </div> 
+</body>
+</html>
